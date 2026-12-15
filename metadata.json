@@ -1,0 +1,6 @@
+{
+  "name": "Meridian — AI Global Travel Itinerary Planner",
+  "description": "Plan complete international and multi-country journeys across 140 whole countries on seven continents with day-by-day itineraries, realistic 2026 travel budgets, scenic train journeys, seasonal calendars, and side-by-side country comparisons.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
