@@ -18,7 +18,7 @@ import { ItineraryDashboardPage } from './pages/ItineraryDashboardPage.tsx';
 import { InspirationPage } from './pages/InspirationPage.tsx';
 import { UserDashboardPage } from './pages/UserDashboardPage.tsx';
 import { ProfilePage } from './pages/ProfilePage.tsx';
-import { AboutPage, ContactPage, PrivacyPage, TermsPage } from './pages/InfoPages.tsx';
+import { AboutPage, PrivacyPage, TermsPage } from './pages/InfoPages.tsx';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -65,9 +65,8 @@ export default function App() {
               <Route path="/favorites" element={<UserDashboardPage mode="favorites" />} />
               {/* 13. User Profile */}
               <Route path="/profile" element={<ProfilePage />} />
-              {/* 14–17. Company & Legal */}
+              {/* 14–16. Company & Legal */}
               <Route path="/about" element={<AboutPage />} />
-              <Route path="/contact" element={<ContactPage />} />
               <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="/terms" element={<TermsPage />} />
               <Route path="*" element={<HomePage />} />

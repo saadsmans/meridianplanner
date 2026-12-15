@@ -16,7 +16,6 @@ const STORAGE_KEYS = {
   recent: 'meridian_recent_v2',
   profile: 'meridian_profile_v2',
   newsletter: 'meridian_newsletter_v2',
-  contacts: 'meridian_contacts_v2',
   theme: 'meridian_theme_v2',
   compare: 'meridian_compare_v2',
 } as const;
@@ -177,7 +176,6 @@ interface TravelContextValue {
   setActiveTripId: (id: string | null) => void;
 
   subscribeNewsletterLocal: (email: string) => void;
-  submitContactLocal: (payload: { name: string; email: string; subject: string; message: string }) => void;
 }
 
 const TravelContext = createContext<TravelContextValue | null>(null);
@@ -595,17 +593,6 @@ export const TravelProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     }
   }, []);
 
-  const submitContactLocal = useCallback(
-    (payload: { name: string; email: string; subject: string; message: string }) => {
-      const existing = readJson<Array<typeof payload & { sentAt: string }>>(STORAGE_KEYS.contacts, []);
-      localStorage.setItem(
-        STORAGE_KEYS.contacts,
-        JSON.stringify([{ ...payload, sentAt: new Date().toISOString() }, ...existing]),
-      );
-    },
-    [],
-  );
-
   return (
     <TravelContext.Provider
       value={{
@@ -646,7 +633,6 @@ export const TravelProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         activeTripId,
         setActiveTripId,
         subscribeNewsletterLocal,
-        submitContactLocal,
       }}
     >
       {children}

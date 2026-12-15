@@ -235,7 +235,6 @@ export const Footer: React.FC = () => {
             <h3 className="font-display text-sm font-semibold text-white">Company & Legal</h3>
             <ul className="space-y-2 text-sm text-slate-400">
               <li><Link to="/about" className="hover:text-[#F59E0B] transition-colors">About Us</Link></li>
-              <li><Link to="/contact" className="hover:text-[#F59E0B] transition-colors">Contact Us</Link></li>
               <li><Link to="/privacy" className="hover:text-[#F59E0B] transition-colors">Privacy Policy</Link></li>
               <li><Link to="/terms" className="hover:text-[#F59E0B] transition-colors">Terms & Conditions</Link></li>
             </ul>
